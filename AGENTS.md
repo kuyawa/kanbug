@@ -3,8 +3,6 @@
 This is the operating guide for AI agents working in a Kanbug-managed project. It is the
 authoritative agent protocol. `architecture.md` explains the internals.
 
-> The older Markdown-era files in `work/` are historical only and must not be followed.
-
 ## Non-negotiable rules
 
 1. **Never edit task data directly.** Do not open the SQLite files in Kanbug's Application
