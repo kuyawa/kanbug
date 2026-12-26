@@ -18,33 +18,17 @@ Kanbug dogfoods itself. The `Kanbug` project's database is in Kanbug's Applicati
 
 ## 2. System shape
 
-```text
-                        ┌─────────────────────┐
-  harness / AI agent ──▶│  kanbug CLI writer  │
-                        └──────────┬──────────┘
-                                   │ SQLite transaction
-                                   ▼
-   ~/Library/Containers/net.kuyawa.kanbug/Data/Library/Application Support/
-       Kanbug/Projects/<project-slug>-<uuid8>/kanbug.sqlite (WAL)
-                                   ▲
-                                   │ read-only snapshot queries
-                        ┌──────────┴──────────┐
-                        │    Kanbug.app       │
-                        │ SwiftUI / AppKit    │
-                        └─────────────────────┘
+```mermaid
+flowchart TB
+    agent["Harness / AI agent"] -->|uses| cli["kanbug CLI writer"]
+    cli -->|SQLite transaction| db[("SQLite database (WAL)<br/>~/Library/Containers/net.kuyawa.kanbug/Data/Library/<br/>Application Support/Kanbug/Projects/<br/>kanbug.sqlite · one per project")]
+    db -->|read-only snapshot queries| app["Kanbug.app<br/>SwiftUI / AppKit"]
 
-  after every committed mutation:
-  CLI ──▶ notify_post("net.kuyawa.kanbug.project.<uuid>.changed")
-                              │
-                              ▼
-                          Kanbug.app reloads that project
-
-  after a new database is initialized:
-  CLI init ──▶ notify_post("net.kuyawa.kanbug.projects.changed")
-                              │
-                              ▼
-                          Kanbug.app rescans Projects and adds the project
+    cli -.->|committed mutation<br/>project-changed notification| app
+    cli -.->|new database initialized<br/>projects-changed notification| app
 ```
+
+After each committed mutation the CLI posts `notify_post("net.kuyawa.kanbug.project.<uuid>.changed")`; the app reloads that project. After `init` it posts `notify_post("net.kuyawa.kanbug.projects.changed")`; the app rescans Projects and adds the project.
 
 There is no server, network API, MCP dependency, database shared between projects, or task data in Markdown files.
 
