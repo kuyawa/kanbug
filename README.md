@@ -37,13 +37,6 @@ Give your agent the bundled CLI path and the project folder:
 
 The agent uses the CLI, never the app UI. The app can stay closed while the agent works. For the full protocol, including how to ask before relinking or deleting a missing project, read [AGENTS.md](AGENTS.md).
 
-Start a project:
-
-```bash
-/Applications/Kanbug.app/Contents/Helpers/kanbug --project "/path/to/project" init --name "My App" --prefix MYA
-/Applications/Kanbug.app/Contents/Helpers/kanbug --project "/path/to/project" add "Crash on launch" --kind bug --priority high
-```
-
 `kanbug help` lists every command. Project databases live in:
 
 ```text
