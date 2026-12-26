@@ -18,9 +18,15 @@ authoritative agent protocol. `architecture.md` explains the internals.
 
 ## Find the writer and the project
 
-From this repository, the built writer is `./dist/bin/kanbug`. A future release build of
-`Kanbug.app` also contains the writer at `Kanbug.app/Contents/Helpers/kanbug`.
-It can be installed as `kanbug` on a developer's PATH. Run `kanbug help` for the
+From this repository, the built writer is `./dist/bin/kanbug`. The released app also
+contains the writer at `Kanbug.app/Contents/Helpers/kanbug`.
+
+> **Downloaded app:** after moving `Kanbug.app` to Applications, use
+> `/Applications/Kanbug.app/Contents/Helpers/kanbug` instead of the repository's `dist`
+> path. Its databases live in
+> `~/Library/Containers/net.kuyawa.kanbug/Data/Library/Application Support/Kanbug/Projects/`.
+
+The writer can be installed as `kanbug` on a developer's PATH. Run `kanbug help` for the
 command list.
 
 ```bash
