@@ -1,4 +1,4 @@
-# Kanbug
+# <img src="docs/screenshots/kanbug-icon.png" alt="Kanbug app icon" width="64" height="64" align="absmiddle"> Kanbug
 
 Kanbug is a local, read-only macOS app for viewing the work AI agents maintain through the bundled `kanbug` CLI. It shows all of your projects in one place: a Kanban board, a filterable list, and an all-project activity report.
 
