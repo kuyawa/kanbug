@@ -60,3 +60,5 @@ swift test
 `build-app.sh` creates the sandboxed app and bundled CLI. With `CODESIGN_IDENTITY` set, it also applies a Developer ID signature and hardened runtime. Notarization is the final release step in `scripts/notarize-app.sh`.
 
 See [architecture.md](architecture.md) for the internals.
+
+Made with ♥️ by DeepSeek
