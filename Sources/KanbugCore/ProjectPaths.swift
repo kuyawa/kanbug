@@ -3,7 +3,7 @@ import Darwin
 
 public enum KanbugProject {
     public static let databaseFileName = "kanbug.sqlite"
-    public static let bundleIdentifier = "com.kanbug.app"
+    public static let bundleIdentifier = "net.kuyawa.kanbug"
     public static let storageDirectoryName = "Kanbug"
     public static let projectsDirectoryName = "Projects"
     public static let storageRootEnvironmentKey = "KANBUG_STORAGE_ROOT"

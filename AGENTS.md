@@ -39,7 +39,7 @@ acts on the current directory unless `--project` is given.
 All databases live together in Kanbug's sandbox container:
 
 ```text
-~/Library/Containers/com.kanbug.app/Data/Library/Application Support/Kanbug/Projects/<project-slug>-<uuid8>/kanbug.sqlite
+~/Library/Containers/net.kuyawa.kanbug/Data/Library/Application Support/Kanbug/Projects/<project-slug>-<uuid8>/kanbug.sqlite
 ```
 
 The directory name is the project display name reduced to lowercase alphanumerics,

@@ -24,7 +24,7 @@ Kanbug dogfoods itself. The `Kanbug` project's database is in Kanbug's Applicati
                         └──────────┬──────────┘
                                    │ SQLite transaction
                                    ▼
-   ~/Library/Containers/com.kanbug.app/Data/Library/Application Support/
+   ~/Library/Containers/net.kuyawa.kanbug/Data/Library/Application Support/
        Kanbug/Projects/<project-slug>-<uuid8>/kanbug.sqlite (WAL)
                                    ▲
                                    │ read-only snapshot queries
@@ -34,13 +34,13 @@ Kanbug dogfoods itself. The `Kanbug` project's database is in Kanbug's Applicati
                         └─────────────────────┘
 
   after every committed mutation:
-  CLI ──▶ notify_post("com.kanbug.project.<uuid>.changed")
+  CLI ──▶ notify_post("net.kuyawa.kanbug.project.<uuid>.changed")
                               │
                               ▼
                           Kanbug.app reloads that project
 
   after a new database is initialized:
-  CLI init ──▶ notify_post("com.kanbug.projects.changed")
+  CLI init ──▶ notify_post("net.kuyawa.kanbug.projects.changed")
                               │
                               ▼
                           Kanbug.app rescans Projects and adds the project
@@ -61,7 +61,7 @@ The main components are:
 Every project has one SQLite database, and all of them live together in Kanbug's sandbox container Application Support directory:
 
 ```text
-~/Library/Containers/com.kanbug.app/Data/Library/Application Support/
+~/Library/Containers/net.kuyawa.kanbug/Data/Library/Application Support/
 └── Kanbug/
     └── Projects/
         ├── <project-slug>-<uuid8-1>/
@@ -260,7 +260,7 @@ Every successful mutation follows the same order:
 4. Commit.
 5. Post one Darwin notification for the project.
 
-Creating a new project database posts the content-free `com.kanbug.projects.changed` notification so the app rescans the Projects folder. `set-path` updates metadata in a transaction and posts the project's change notification and the project-list notification, so the app follows a renamed database directory. A notification is never sent before commit and a notification failure never turns a committed write into a failed write. Exit status is 0 for success, 1 for a domain/I/O failure, and 2 for invalid usage. Mutations are idempotent only where explicitly stated (`init`); repeating `add` creates another task.
+Creating a new project database posts the content-free `net.kuyawa.kanbug.projects.changed` notification so the app rescans the Projects folder. `set-path` updates metadata in a transaction and posts the project's change notification and the project-list notification, so the app follows a renamed database directory. A notification is never sent before commit and a notification failure never turns a committed write into a failed write. Exit status is 0 for success, 1 for a domain/I/O failure, and 2 for invalid usage. Mutations are idempotent only where explicitly stated (`init`); repeating `add` creates another task.
 
 ## 7. Reading model and presentation
 
@@ -293,11 +293,11 @@ The **single manual refresh icon** is a toolbar button with tooltip and ⌘R sho
 
 SQLite is the database; notifications are not a second event log. A notification is a content-free invalidation hint: "this project may have changed, read it again."
 
-The fix string is `com.kanbug.project.<project_uuid>.changed`. Both the CLI and app get it from one function in `KanbugCore`. The image embeds only the stable project UUID, never status, counts, or paths.
+The fix string is `net.kuyawa.kanbug.project.<project_uuid>.changed`. Both the CLI and app get it from one function in `KanbugCore`. The image embeds only the stable project UUID, never status, counts, or paths.
 
 After a successful task commit or `set-path`, the CLI calls `notify_post`. The app registers through `notify_register_dispatch` for every loaded project and cancels the registration when a project is removed or its UUID changes. The app registers before treating a project as fully initialized; it performs another read after registration to close the gap between the UUID lookup and registration.
 
-`init` posts a separate content-free project-list fix `com.kanbug.projects.changed`. The app registers for that name once and rescans the Projects folder on receipt; new databases are loaded without waiting for a relaunch. The same rescan happens on launch, activation, wake, selection, and manual refresh, so a missed list notification only delays the sidebar update.
+`init` posts a separate content-free project-list fix `net.kuyawa.kanbug.projects.changed`. The app registers for that name once and rescans the Projects folder on receipt; new databases are loaded without waiting for a relaunch. The same rescan happens on launch, activation, wake, selection, and manual refresh, so a missed list notification only delays the sidebar update.
 
 On callback:
 
@@ -323,7 +323,7 @@ App Sandbox is enabled on the app. Its entitlements are:
 
 It has no network, user-selected-file, bookmark, Apple Events, Downloads, or Desktop entitlement. The CLI is an unsandboxed developer tool invoked by the user or harness; the app never launches it. A copy is embedded in the app at `Contents/Helpers/kanbug` so the app's notarization ticket covers the distributed writer as well.
 
-**All task databases live in the app's sandbox container**, under `~/Library/Containers/com.kanbug.app/Data/Library/Application Support/Kanbug/Projects/<project-slug>-<uuid8>/kanbug.sqlite`. This is inside the container's Application Support directory, not in `/Applications/Kanbug.app` and not in the project folder. The container directory is automatically accessible to the sandboxed app; the unsandboxed CLI computes the same path from the fixed `com.kanbug.app` bundle identifier. The app bundle contains code, resources, and the CLI helper only.
+**All task databases live in the app's sandbox container**, under `~/Library/Containers/net.kuyawa.kanbug/Data/Library/Application Support/Kanbug/Projects/<project-slug>-<uuid8>/kanbug.sqlite`. This is inside the container's Application Support directory, not in `/Applications/Kanbug.app` and not in the project folder. The container directory is automatically accessible to the sandboxed app; the unsandboxed CLI computes the same path from the fixed `net.kuyawa.kanbug` bundle identifier. The app bundle contains code, resources, and the CLI helper only.
 
 There is no `NSOpenPanel`, folder picker, bookmark, or sidebar registry. The app scans its Projects folder to find databases. For the missing-folder warning it checks only filesystem metadata (existence and directory type) on the recorded absolute project path; it does not read the folder's contents. The app opens databases read-only and contains no write statements. Because the database files are in its writable container, read-only behavior is an application-level guarantee rather than an OS-level one. The CLI is the only writer.
 

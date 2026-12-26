@@ -170,7 +170,7 @@ final class KanbugCoreTests: XCTestCase {
         XCTAssertEqual(
             KanbugProject.defaultStorageRootURL.path,
             FileManager.default.homeDirectoryForCurrentUser
-                .appendingPathComponent("Library/Containers/com.kanbug.app/Data/Library/Application Support/Kanbug")
+                .appendingPathComponent("Library/Containers/net.kuyawa.kanbug/Data/Library/Application Support/Kanbug")
                 .path
         )
     }
@@ -554,7 +554,7 @@ final class KanbugCoreTests: XCTestCase {
     func testDarwinNotificationNameAndDelivery() {
         let uuid = UUID().uuidString.lowercased()
         let name = KanbugNotification.name(forProjectUUID: uuid)
-        XCTAssertEqual(name, "com.kanbug.project.\(uuid).changed")
+        XCTAssertEqual(name, "net.kuyawa.kanbug.project.\(uuid).changed")
 
         let observer = DarwinNotificationObserver()
         let expectation = expectation(description: "Darwin notification delivered")

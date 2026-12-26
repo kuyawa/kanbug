@@ -104,7 +104,7 @@ final class AppModel: ObservableObject {
     @Published var detailSelection: TaskDetailSelection?
 
     private let observer = DarwinNotificationObserver()
-    private let refreshQueue = DispatchQueue(label: "com.kanbug.reader", qos: .userInitiated)
+    private let refreshQueue = DispatchQueue(label: "net.kuyawa.kanbug.reader", qos: .userInitiated)
     private var subscriptionPaths: [String: Set<String>] = [:]
     private var pendingPaths: Set<String> = []
     private var inFlightPaths: Set<String> = []

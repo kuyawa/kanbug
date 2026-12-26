@@ -47,7 +47,7 @@ Start a project:
 `kanbug help` lists every command. Project databases live in:
 
 ```text
-~/Library/Containers/com.kanbug.app/Data/Library/Application Support/Kanbug/Projects/<project-slug>-<uuid8>/kanbug.sqlite
+~/Library/Containers/net.kuyawa.kanbug/Data/Library/Application Support/Kanbug/Projects/<project-slug>-<uuid8>/kanbug.sqlite
 ```
 
 ## Development

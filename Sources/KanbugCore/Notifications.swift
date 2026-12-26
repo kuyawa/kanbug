@@ -3,8 +3,8 @@ import Dispatch
 import CNotify
 
 public enum KanbugNotification {
-    public static let namespacePrefix = "com.kanbug.project."
-    public static let projectListName = "com.kanbug.projects.changed"
+    public static let namespacePrefix = "net.kuyawa.kanbug.project."
+    public static let projectListName = "net.kuyawa.kanbug.projects.changed"
 
     public static func name(forProjectUUID uuid: String) -> String {
         "\(namespacePrefix)\(uuid).changed"
@@ -30,7 +30,7 @@ public final class DarwinNotificationObserver {
     private let queue: DispatchQueue
     private var tokens: [String: Int32] = [:]
 
-    public init(queue: DispatchQueue = DispatchQueue(label: "com.kanbug.notification-observer")) {
+    public init(queue: DispatchQueue = DispatchQueue(label: "net.kuyawa.kanbug.notification-observer")) {
         self.queue = queue
     }
 
