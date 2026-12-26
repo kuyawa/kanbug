@@ -37,21 +37,4 @@ Give your agent the bundled CLI path and the project folder:
 
 The agent uses the CLI, never the app UI. The app can stay closed while the agent works. For the full protocol, including how to ask before relinking or deleting a missing project, read [AGENTS.md](AGENTS.md).
 
-`kanbug help` lists every command. Project databases live in:
-
-```text
-~/Library/Containers/net.kuyawa.kanbug/Data/Library/Application Support/Kanbug/Projects/<project-slug>-<uuid8>/kanbug.sqlite
-```
-
-## Development
-
-```bash
-swift test
-./scripts/build-app.sh
-```
-
-`build-app.sh` creates the sandboxed app and bundled CLI. With `CODESIGN_IDENTITY` set, it also applies a Developer ID signature and hardened runtime. Notarization is the final release step in `scripts/notarize-app.sh`.
-
-See [architecture.md](architecture.md) for the internals.
-
 Made with ♥️ by DeepSeek
